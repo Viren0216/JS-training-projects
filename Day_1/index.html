@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Normalizer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="app" id="app">
+        <header class="app-header">
+            <div class="title-wrap">
+                <h1>Input Normalizer</h1>
+                <p class="subtitle">Paste anything - it will detect the type and show a normalized result.</p>
+            </div>
+
+            <div class="controls">
+                <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Toggle theme">
+                    <!-- Sun/Moon SVG handled with CSS -->
+                    <span class="visually-hidden">Toggle theme</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="card">
+            <label for="userInput" class="label">Enter something</label>
+            <div class="input-row">
+                <input type="text" id="userInput" placeholder="e.g. 42, 3.14, true, #FF8800, ['a',1], {\"x\":1}, 2023-12-31T23:59:59Z" autocomplete="off" aria-describedby="help" />
+                <div class="btn-group">
+                    <button id="normalizeBtn"  class="btn primary">Normalize</button>
+                    <button id="clearBtn" class="btn" title="Clear input">Clear</button>
+                </div>
+            </div>
+
+            <p class="help" id="help">Live preview updates as you type. Press <kbd>Enter</kbd> to normalize, <kbd>Esc</kbd> to clear.</p>
+
+            <div class="preview" aria-live="polite" id="preview">
+                <div class="empty-note">Result will appear here</div>
+            </div>
+
+            <div class="history-header" >
+                <h2>History </h2>
+                <div class="history-controls">
+                    <button id="copyAllBtn" class="btn">Copy All</button>
+                    <button id="clearHistoryBtn" class="btn danger">Clear</button>
+                </div>
+            </div>
+
+            <ul class="log" id="log" aria-label="Normalization history"></ul>
+        </section>
+
+        <footer class="footer">
+            <small>Made with care - smart and simple</small>
+        </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
